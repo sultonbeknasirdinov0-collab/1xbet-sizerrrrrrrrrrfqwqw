@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1e5686">
+  <title>Mobil ilovalar</title>
+  <style>
+    :root{--navy:#1d527f;--blue:#286da8;--green:#83ad2c;--ink:#244c70;--paper:#e9eef5;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+    button,a{font:inherit}
+    .top{background:var(--navy);color:#fff}
+    .top-inner{height:64px;max-width:1120px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{color:#fff;text-decoration:none;font-size:clamp(28px,4vw,38px);font-weight:900;font-style:italic;letter-spacing:-2px;line-height:1;text-shadow:1px 2px 0 #123c61}
+    .brand em{color:#45a7e8;font-style:inherit}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .language{height:40px;min-width:62px;padding:0 9px;border:1px solid #4f7ca1;border-radius:11px;background:#245f91;color:#fff;font-weight:700;cursor:pointer}
+    .register{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border:0;border-radius:13px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;box-shadow:inset 0 -3px 0 #6f9920}
+    .section-bar{background:var(--blue);color:#fff;box-shadow:0 2px 5px #163a5b24}
+    .section-inner{max-width:1120px;min-height:74px;margin:auto;padding:12px 24px;display:flex;align-items:center}
+    .section-inner h1{font-size:clamp(19px,3vw,25px);line-height:1.2;margin:0;font-weight:800}
+    main{max-width:1120px;margin:0 auto;padding:0 24px 64px}
+    .hero{position:relative;overflow:hidden;min-height:360px;padding:24px 20px 0;text-align:center;background:radial-gradient(ellipse at 50% 100%,#d6e0ed 0,#e9eef5 68%);}
+    .hero h2{position:relative;z-index:2;max-width:760px;margin:0 auto;color:#294f73;font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:800}
+    .stage{height:250px;max-width:720px;margin:6px auto 0;position:relative;display:grid;place-items:center;perspective:800px}
+    .cloud{position:absolute;border-radius:50%;filter:blur(1px);background:#d3dfeb;opacity:.7}
+    .cloud.a{width:22px;height:22px;left:3%;top:45%}.cloud.b{width:30px;height:30px;right:5%;top:22%}.cloud.c{width:13px;height:13px;left:13%;bottom:16%}
+    .ball{position:absolute;width:118px;height:118px;right:8%;bottom:1px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 10%,#dae5ed 11% 17%,transparent 18%),linear-gradient(135deg,#f5f8fb,#a9bfd2);box-shadow:inset -10px -13px 20px #607f9c55,0 14px 26px #617c9430;transform:rotate(-15deg)}
+    .ball:before,.ball:after{content:"";position:absolute;background:#32638a;box-shadow:inset 2px 2px 4px #173e5c;border:4px solid #d3e0eb}
+    .ball:before{width:30px;height:31px;left:14px;top:41px;clip-path:polygon(26% 0,78% 7%,100% 50%,76% 92%,24% 100%,0 52%)}
+    .ball:after{width:29px;height:30px;right:13px;bottom:15px;clip-path:polygon(26% 0,78% 7%,100% 50%,76% 92%,24% 100%,0 52%)}
+    .phone-card{position:absolute;width:min(56vw,354px);height:180px;left:50%;top:42px;transform:translateX(-50%) rotate(-5deg);border-radius:25px;background:#fff;box-shadow:0 15px 32px #526b7b28;padding:15px 18px;color:#9ba9b5;text-align:left}
+    .phone-card.back{width:min(62vw,400px);height:168px;top:33px;transform:translateX(-53%) rotate(6deg);opacity:.9}
+    .mini-top{height:12px;width:70%;margin:0 auto 16px;border-radius:9px;background:#f0f3f5}
+    .dots{display:flex;justify-content:center;gap:8px;margin:11px 0 12px}.dots i{width:9px;height:9px;border-radius:50%;background:#dce4e9}
+    .app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 9px}
+    .app-grid span{height:42px;border-radius:10px;background:#e8edf1;box-shadow:inset 0 2px 4px #ced9e144}
+    .app-grid span:first-child{background:#dce8f1;display:grid;place-items:center;color:#9db2c4;font-size:22px}
+    .loading{font-size:11px;color:#a9b4bc;margin-top:4px}.progress{height:4px;background:#dbe2e7;border-radius:5px;margin-top:7px;overflow:hidden}.progress:before{content:"";display:block;width:37%;height:100%;background:#8cb837;border-radius:5px}
+    .chips{position:absolute;z-index:3;left:calc(50% - 190px);bottom:18px;width:190px;display:flex;gap:6px;transform:rotate(-7deg)}.chips i{height:29px;flex:1;border-radius:8px;background:#e7edf1}.chips i:nth-child(-n+3){background:#8ab63a;color:#fff;text-align:center;font-style:normal;font-size:13px;font-weight:700;line-height:29px}.chips i:nth-child(1):after{content:"w"}.chips i:nth-child(2):after{content:"o"}.chips i:nth-child(3):after{content:"w"}
+    .os-badge{position:absolute;z-index:4;display:grid;place-items:center;width:86px;height:86px;border-radius:50%;color:#fff;font-size:43px;box-shadow:0 8px 18px #284c6740}.android{right:22%;top:18px;background:var(--green)}.apple{left:18%;bottom:0;background:#249be7}
+    .notice-panel{position:relative;z-index:5;margin:-2px auto 42px;padding:22px 24px 24px;border-radius:16px;background:#fff;box-shadow:0 5px 18px #46637b0b}
+    .notice{min-height:100px;border:2px dashed #e4e8eb;border-radius:13px;padding:15px 18px;display:flex;align-items:flex-start;gap:14px;color:#8195a5;font-size:clamp(16px,2.3vw,20px);line-height:1.3}
+    .check{flex:none;width:30px;height:30px;border:2px solid var(--green);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;margin-top:1px}
+    .platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .platform{min-height:60px;border:0;border-radius:13px;background:var(--green);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;box-shadow:inset 0 -3px 0 #709b21;transition:transform .15s,filter .15s}
+    .platform:hover{filter:brightness(1.04);transform:translateY(-1px)}.platform[aria-pressed="true"]{outline:3px solid #c8dca4;outline-offset:2px}
+    .platform svg{width:25px;height:25px;fill:currentColor}
+    .guide{padding:0 4px}.guide h2{margin:0 0 18px;font-size:clamp(19px,3vw,23px);line-height:1.25;color:#284f73;font-weight:800}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .step{position:relative;min-height:190px;border:1px solid #dce5ec;background:#f7f9fc;border-radius:16px;padding:20px 22px;overflow:hidden}
+    .num{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#8bb83a;color:#fff;font-size:17px;font-weight:700;margin-bottom:18px}
+    .phone-demo{height:82px;max-width:280px;border:10px solid #b7c9d8;border-bottom:0;border-radius:32px 32px 0 0;margin:0 auto;background:linear-gradient(#fff 0 28%,#eff3f6 28%);position:relative}
+    .phone-demo:before{content:"";position:absolute;left:14%;right:14%;top:22px;height:11px;border-radius:6px;background:#dce5eb;box-shadow:0 21px 0 #e3eaf0}
+    .step p{margin:0;color:#637e94;font-size:15px}.step h3{font-size:17px;color:#294f73;margin:0 0 7px}
+    .download-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#102c46b8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+    .download-overlay.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+    .download-dialog{width:min(100%,380px);padding:28px 24px 25px;border-radius:18px;background:#fff;text-align:center;box-shadow:0 18px 60px #0d26384d}
+    .download-spinner{width:54px;height:54px;margin:0 auto 16px;border:5px solid #e3ebf0;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+    .download-dialog h2{margin:0 0 7px;color:#294f73;font-size:22px}.download-dialog p{margin:0;color:#71899c;font-size:15px}
+    .download-track{height:7px;margin-top:20px;overflow:hidden;border-radius:9px;background:#e7edf1}.download-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--green);animation:load-progress 1.35s ease-out forwards}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes load-progress{to{width:100%}}
+    @media(min-width:760px){.hero{min-height:400px;padding-top:28px}.stage{height:280px}.phone-card{top:52px}.phone-card.back{top:43px}.notice-panel{max-width:870px;padding:26px 30px 28px}.notice{min-height:96px}.steps{gap:20px}.step{min-height:210px;padding:22px 26px}}
+    @media(max-width:560px){.top-inner{height:60px;padding:0 16px;gap:8px}.header-actions{gap:7px}.language{height:38px;min-width:51px;padding:0 6px}.register{min-height:45px;padding:0 13px;font-size:15px}.section-inner{min-height:64px;padding:10px 16px}main{padding:0 12px 48px}.hero{min-height:325px;padding:18px 12px 0}.hero h2{font-size:26px}.stage{height:220px;margin-top:4px}.phone-card{width:62vw;height:160px;padding:13px 15px;top:39px}.phone-card.back{width:69vw;height:150px;top:31px}.app-grid span{height:30px}.os-badge{width:64px;height:64px;font-size:32px}.android{right:17%;top:7px}.apple{left:17%;bottom:0}.ball{width:80px;height:80px;right:2%}.chips{left:calc(50% - 122px);width:122px;bottom:14px}.chips i{height:22px;line-height:22px!important}.notice-panel{margin-bottom:34px;padding:16px 13px 15px;border-radius:14px}.notice{min-height:0;padding:12px 11px;gap:10px;font-size:16px}.check{width:27px;height:27px;font-size:18px}.platforms{gap:9px;margin-top:14px}.platform{min-height:58px;gap:7px;font-size:17px}.platform svg{width:22px;height:22px}.guide{padding:0 2px}.steps{grid-template-columns:1fr}.step{min-height:160px}.step p{max-width:94%}}
+    @media(max-width:360px){.brand{font-size:27px}.register{padding:0 12px}.hero h2{font-size:23px}.notice{font-size:15px}.platform{font-size:16px}}
+    @media(max-width:360px){.top-inner{padding-left:12px;padding-right:12px}.register{padding-left:8px;padding-right:8px;font-size:13px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="Главная" data-i18n-aria="homeLabel">1X<em>BET</em></a>
+      <div class="header-actions">
+        <select class="language" id="language-switcher" aria-label="Язык / Language / Til">
+          <option value="uz" selected>UZ</option><option value="en">EN</option><option value="ru">RU</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <div class="section-bar" id="top"><div class="section-inner"><h1 data-i18n="pageHeading">МОБИЛЬНЫЕ ПРИЛОЖЕНИЯ</h1></div></div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title" data-i18n="hero">Делайте ставки в мобильном<br class="wide-break"> приложении 1xBet</h2>
+      <div class="stage" aria-hidden="true">
+        <span class="cloud a"></span><span class="cloud b"></span><span class="cloud c"></span><div class="ball"></div>
+        <div class="phone-card back"><div class="mini-top"></div></div>
+        <div class="phone-card"><div class="mini-top"></div><div class="dots"><i></i><i></i><i></i></div><div class="app-grid"><span>↓</span><span></span><span></span><span></span></div><div class="loading" data-i18n="loading">Loading</div><div class="progress"></div></div>
+        <div class="chips"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="os-badge android"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor"><path d="M7.1 8.3 5.5 5.8l.8-.5 1.7 2.6A8.6 8.6 0 0 1 12 6.8c1.5 0 2.9.4 4 1.1l1.7-2.6.8.5-1.6 2.5c1.5 1.2 2.4 2.9 2.5 4.7H4.6c.1-1.8 1-3.5 2.5-4.7ZM8.2 11a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6Zm7.6 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6ZM5 14h14v5.4c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6V14Zm-2 1h1v3H3v-3Zm17 0h1v3h-1v-3ZM7 21h1v2H7v-2Zm9 0h1v2h-1v-2Z"/></svg></div>
+        <div class="os-badge apple"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor"><path d="M16.7 12.8c0-2 1.6-3 1.7-3.1a3.8 3.8 0 0 0-3-1.6c-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8a4.2 4.2 0 0 0-3.5 2.1c-1.5 2.6-.4 6.5 1 8.6.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.4 1.1-2.5-.1 0-2.1-.8-2.1-3.5ZM14.6 6.7c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.1-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.2-1Z"/></svg></div>
+      </div>
+    </section>
+    <section class="notice-panel" aria-label="Установка приложения" data-i18n-aria="installLabel">
+      <div class="notice"><span class="check" aria-hidden="true">✓</span><span data-i18n="notice">Установка данного приложения не причинит вреда устройству. Убедитесь, что на вашем устройстве можно устанавливать приложения из неизвестных источников.</span></div>
+      <div class="platforms" id="platforms">
+        <button class="platform" type="button" data-os="android" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 8.3 5.5 5.8l.8-.5 1.7 2.6A8.6 8.6 0 0 1 12 6.8c1.5 0 2.9.4 4 1.1l1.7-2.6.8.5-1.6 2.5c1.5 1.2 2.4 2.9 2.5 4.7H4.6c.1-1.8 1-3.5 2.5-4.7ZM8.2 11a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6Zm7.6 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6ZM5 14h14v5.4c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6V14Z"/></svg>Android</button>
+        <button class="platform" type="button" data-os="ios" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2 1.6-3 1.7-3.1a3.8 3.8 0 0 0-3-1.6c-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8a4.2 4.2 0 0 0-3.5 2.1c-1.5 2.6-.4 6.5 1 8.6.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.4 1.1-2.5-.1 0-2.1-.8-2.1-3.5ZM14.6 6.7c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.1-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.2-1Z"/></svg>iOS</button>
+      </div>
+    </section>
+    <section class="guide" id="installation">
+      <h2 id="guide-title">КАК УСТАНОВИТЬ ПРИЛОЖЕНИЕ ДЛЯ ANDROID?</h2>
+      <div class="steps" id="steps">
+        <article class="step"><span class="num">1</span><h3>Скачайте приложение</h3><p>Выберите Android и загрузите установочный файл на устройство.</p></article>
+        <article class="step"><span class="num">2</span><h3>Откройте файл</h3><p>Запустите скачанный файл и подтвердите установку приложения.</p></article>
+      </div>
+    </section>
+  </main>
+  <div class="download-overlay" id="download-overlay" aria-hidden="true" role="status" aria-live="polite">
+    <div class="download-dialog"><div class="download-spinner" aria-hidden="true"></div><h2 data-i18n="downloadTitle">Yuklab olishga tayyorlanmoqda...</h2><p data-i18n="downloadBody">Bir oz kuting, ilova sahifasiga yo‘naltiramiz.</p><div class="download-track" aria-hidden="true"><span></span></div></div>
+  </div>
+  <script>
+    const langSwitch = document.querySelector('#language-switcher');
+    const platformButtons = document.querySelectorAll('.platform');
+    const guideTitle = document.querySelector('#guide-title');
+    const steps = document.querySelector('#steps');
+    const translations = {
+      uz: {
+        pageTitle:'Mobil ilovalar',homeLabel:'Bosh sahifa',installLabel:'Ilovani o‘rnatish',register:'Ro‘yxatdan o‘tish',pageHeading:'MOBIL ILOVALAR',hero:'1xBet mobil ilovasida istalgan joyda stavka qiling',loading:'Yuklanmoqda',downloadTitle:'Yuklab olishga tayyorlanmoqda...',downloadBody:'Bir oz kuting, ilova sahifasiga yo‘naltiramiz.',
+        notice:'Ushbu ilovani o‘rnatish qurilmangizga zarar yetkazmaydi. Qurilmangizda noma’lum manbalardan ilovalarni o‘rnatishga ruxsat berilganini tekshiring.',
+        android:['ANDROID ILOVASINI QANDAY O‘RNATISH MUMKIN?', [['Ilovani yuklab oling','Android’ni tanlab, o‘rnatish faylini qurilmangizga yuklab oling.'],['Faylni oching','Yuklab olingan faylni ishga tushiring va o‘rnatishni tasdiqlang.']]],
+        ios:['IOS ILOVASINI QANDAY O‘RNATISH MUMKIN?', [['O‘rnatish sahifasini oching','iOS tugmasini tanlab, qurilmangiz uchun ko‘rsatmalarni oching.'],['Ko‘rsatmalarga amal qiling','Qurilmangizdagi o‘rnatish ko‘rsatmalarini bajaring.']]]
+      },
+      en: {
+        pageTitle:'Mobile apps',homeLabel:'Home',installLabel:'App installation',register:'Register',pageHeading:'MOBILE APPS',hero:'Bet on the go with the 1xBet mobile app',loading:'Loading',downloadTitle:'Preparing your download...',downloadBody:'Please wait while we open the app page.',
+        notice:'Installing this app will not harm your device. Make sure your device allows apps from unknown sources.',
+        android:['HOW TO INSTALL THE ANDROID APP', [['Download the app','Choose Android and download the installation file to your device.'],['Open the file','Run the downloaded file and confirm the installation.']]],
+        ios:['HOW TO INSTALL THE IOS APP', [['Open the installation guide','Choose iOS to view instructions for your device.'],['Follow the instructions','Complete the installation steps on your device.']]]
+      },
+      ru: {
+        pageTitle:'Мобильные приложения',homeLabel:'Главная',installLabel:'Установка приложения',register:'Регистрация',pageHeading:'МОБИЛЬНЫЕ ПРИЛОЖЕНИЯ',hero:'Делайте ставки в мобильном приложении 1xBet',loading:'Загрузка',downloadTitle:'Подготавливаем загрузку...',downloadBody:'Подождите, сейчас откроется страница приложения.',
+        notice:'Установка данного приложения не причинит вреда устройству. Убедитесь, что на вашем устройстве можно устанавливать приложения из неизвестных источников.',
+        android:['КАК УСТАНОВИТЬ ПРИЛОЖЕНИЕ ДЛЯ ANDROID?', [['Скачайте приложение','Выберите Android и загрузите установочный файл на устройство.'],['Откройте файл','Запустите скачанный файл и подтвердите установку приложения.']]],
+        ios:['КАК УСТАНОВИТЬ ПРИЛОЖЕНИЕ ДЛЯ IOS?', [['Откройте инструкцию','Выберите iOS, чтобы открыть инструкцию для вашего устройства.'],['Следуйте подсказкам','Выполните шаги установки на вашем устройстве.']]]
+      }
+    };
+    let currentOs = 'android';
+    function renderGuide() {
+      const content = translations[langSwitch.value][currentOs];
+      guideTitle.textContent = content[0];
+      steps.innerHTML = content[1].map((item,index) => `<article class="step"><span class="num">${index+1}</span><h3>${item[0]}</h3><p>${item[1]}</p></article>`).join('');
+    }
+    function applyLanguage() {
+      const language = langSwitch.value;
+      const copy = translations[language];
+      document.documentElement.lang = language;
+      document.title = copy.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (key === 'hero') element.innerHTML = language === 'ru' ? 'Делайте ставки в мобильном<br class="wide-break"> приложении 1xBet' : copy[key];
+        else element.textContent = copy[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(element => element.setAttribute('aria-label',copy[element.dataset.i18nAria]));
+      renderGuide();
+    }
+    langSwitch.addEventListener('change',applyLanguage);
+    const downloadOverlay = document.querySelector('#download-overlay');
+    const downloadLinks = {
+      android:'https://refpa-78460.com/L?tag=s_4166196m_1524c_&site=4166196&ad=1524',
+      ios:'https://refpa-78460.com/L?tag=s_1146849m_160143c_&site=1146849&ad=160143'
+    };
+    let redirectTimer;
+    platformButtons.forEach(button => button.addEventListener('click',() => {
+      currentOs = button.dataset.os;
+      platformButtons.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+      renderGuide();
+      window.clearTimeout(redirectTimer);
+      downloadOverlay.classList.add('is-visible');
+      downloadOverlay.setAttribute('aria-hidden','false');
+      redirectTimer = window.setTimeout(() => window.location.assign(downloadLinks[currentOs]),1350);
+    }));
+    applyLanguage();
+  </script>
+</body>
+</html>
